@@ -38,6 +38,7 @@ import { LessonSorterGameComponent } from "@/components/shared/LessonSorterGame"
 import { RoleplayInteractiveStage } from "@/components/shared/RoleplayInteractiveStage";
 import { InteractiveQuizGame, QuizQuestion } from "@/components/shared/InteractiveQuizGame";
 import { FemaleNourishmentPlateGame } from "@/components/shared/FemaleNourishmentPlateGame";
+import { ContraceptionMatchGame } from "@/components/shared/ContraceptionMatchGame";
 import {
   HormoneWaveChart,
   CycleVitalSignsDashboard,
@@ -482,6 +483,11 @@ export function FullPageLessonExperience({
 
   // Step 3 Interactive Activity Renderer
   const renderInteractiveActivity = () => {
+    // 0. Contraception Purpose Match Game (realtalk-3)
+    if (topic.id === "realtalk-3") {
+      return <ContraceptionMatchGame />;
+    }
+
     // 1. Athlete Arcade / Fuel Up (play-1)
     if (topic.id === "play-1" || topic.name.toLowerCase().includes("fuel up")) {
       return (
