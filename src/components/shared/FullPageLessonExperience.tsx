@@ -10,6 +10,7 @@ import {
   Check,
   CheckCircle,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Copy,
   Gamepad2,
@@ -79,6 +80,23 @@ const NOTICE_PINK =
   "p-4 sm:p-5 rounded-2xl bg-soft-pink-light border border-soft-pink-dark text-charcoal text-sm sm:text-base font-sans flex items-start gap-2.5";
 const STEP_NAV =
   "pt-8 border-t border-[#E5E1DC] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3";
+
+/** Her drop-down arrows (1 Dec): the heading stays visible, the body text opens on tap. Native <details>. */
+function Expandable({ summary, children }: { summary: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <details className="group">
+      <summary
+        className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg [&::-webkit-details-marker]:hidden ${FOCUS_RING}`}
+      >
+        <span className="min-w-0 flex-1">{summary}</span>
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-light-teal text-deep-teal transition-colors duration-150 group-hover:bg-light-teal-dark">
+          <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+        </span>
+      </summary>
+      <div className="motion-menu pt-2">{children}</div>
+    </details>
+  );
+}
 
 export function FullPageLessonExperience({
   topic,
@@ -835,11 +853,15 @@ export function FullPageLessonExperience({
                 )}
 
                 {/* Learning path */}
-                <div className={`${CARD} p-5 sm:p-6 space-y-3.5`}>
-                  <div className={LABEL}>
-                    <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Your Learning Journey</span>
-                  </div>
+                <div className={`${CARD} p-5 sm:p-6`}>
+                  <Expandable
+                    summary={
+                      <span className={LABEL}>
+                        <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Your Learning Journey</span>
+                      </span>
+                    }
+                  >
                   <ul className="m-0 p-0 list-none space-y-2.5 text-sm sm:text-base text-charcoal font-sans">
                     {JOURNEY.map(([step, text]) => (
                       <li key={step} className="flex items-start gap-2.5">
@@ -848,6 +870,7 @@ export function FullPageLessonExperience({
                       </li>
                     ))}
                   </ul>
+                  </Expandable>
                 </div>
               </div>
             </div>
@@ -858,14 +881,15 @@ export function FullPageLessonExperience({
                 <h3 className={SECTION_TITLE}>3 Core Pillars You&apos;ll Master</h3>
                 <span className="text-sm font-semibold text-charcoal-light font-sans">Comprehensive Curriculum</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
                 {PILLAR_CARDS.map(({ title, text, border, chip, Icon }) => (
                   <div key={title} className={`p-5 sm:p-6 rounded-2xl bg-white border ${border} flex flex-col gap-3`}>
                     <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${chip}`}>
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
-                    <h4 className="font-sans font-semibold text-lg text-deep-teal m-0">{title}</h4>
-                    <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0">{text}</p>
+                    <Expandable summary={<h4 className="font-sans font-semibold text-lg text-deep-teal m-0">{title}</h4>}>
+                      <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0">{text}</p>
+                    </Expandable>
                   </div>
                 ))}
               </div>
@@ -933,20 +957,21 @@ export function FullPageLessonExperience({
                       : topic.visualCards.length === 3
                       ? "lg:grid-cols-3"
                       : "lg:grid-cols-2"
-                  } gap-6`}
+                  } gap-6 items-start`}
                 >
                   {topic.visualCards.map((card, idx) => (
-                    <div key={idx} className={`${CARD} p-5 sm:p-6 flex flex-col gap-2.5`}>
-                      <h4 className="font-sans font-semibold text-base text-deep-teal m-0">{card.title}</h4>
+                    <div key={idx} className={`${CARD} p-5 sm:p-6`}>
+                      <Expandable summary={<h4 className="font-sans font-semibold text-base text-deep-teal m-0">{card.title}</h4>}>
                       <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0">{card.text}</p>
                       {card.highlight && (
-                        <div className="mt-auto pt-2">
+                        <div className="pt-3">
                           <span className="inline-flex items-start gap-2 text-sm font-semibold text-charcoal bg-soft-pink-light border border-soft-pink-dark px-2.5 py-1 rounded-lg font-sans">
                             <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-coral" />
                             <span>{card.highlight}</span>
                           </span>
                         </div>
                       )}
+                      </Expandable>
                     </div>
                   ))}
                 </div>
@@ -1079,24 +1104,34 @@ export function FullPageLessonExperience({
                 </div>
 
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="p-5 rounded-xl bg-warm-cream space-y-2">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-deep-teal shrink-0" aria-hidden="true" />
-                      <h4 className="font-sans font-semibold text-base text-deep-teal m-0">Why This Script Works</h4>
-                    </div>
-                    <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0">
-                      {advocacyData.whyItWorks}
-                    </p>
+                  <div className="px-5 py-3 rounded-xl bg-warm-cream">
+                    <Expandable
+                      summary={
+                        <span className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-deep-teal shrink-0" aria-hidden="true" />
+                          <h4 className="font-sans font-semibold text-base text-deep-teal m-0">Why This Script Works</h4>
+                        </span>
+                      }
+                    >
+                      <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0 pb-2">
+                        {advocacyData.whyItWorks}
+                      </p>
+                    </Expandable>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-soft-pink-light space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-coral ring-4 ring-soft-pink" />
-                      <h4 className="font-sans font-semibold text-base text-charcoal m-0">What If You Feel Dismissed?</h4>
-                    </div>
-                    <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0">
-                      {advocacyData.whatIfDismissed}
-                    </p>
+                  <div className="px-5 py-3 rounded-xl bg-soft-pink-light">
+                    <Expandable
+                      summary={
+                        <span className="flex items-center gap-2">
+                          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-coral ring-4 ring-soft-pink" />
+                          <h4 className="font-sans font-semibold text-base text-charcoal m-0">What If You Feel Dismissed?</h4>
+                        </span>
+                      }
+                    >
+                      <p className="max-w-[65ch] text-sm sm:text-base text-charcoal-light leading-relaxed font-sans m-0 pb-2">
+                        {advocacyData.whatIfDismissed}
+                      </p>
+                    </Expandable>
                   </div>
                 </div>
               </div>

@@ -127,29 +127,93 @@ function LearnMenuContent({
   );
 }
 
+/** Her Resources menu (1 Dec): straight links to the three Resources sections. */
+const RESOURCE_LINKS: { label: string; tab: string; hint: string }[] = [
+  { label: "Symptom Tracker", tab: "tracker", hint: "Log symptoms and spot patterns" },
+  { label: "Get Help Now", tab: "help", hint: "Hotlines, text lines and clinics" },
+  { label: "Take Action", tab: "action", hint: "Petitions and ways to speak up" },
+];
+
+function ResourcesMenuContent({ onPick }: { onPick: (page: PageId, tab?: string) => void }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <button
+        type="button"
+        onClick={() => onPick("resources")}
+        className={cn(
+          "motion-arrow flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-base font-semibold text-deep-teal transition-colors duration-150 hover:bg-light-teal",
+          FOCUS_RING
+        )}
+      >
+        <span>All Resources</span>
+        <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+      </button>
+      <ul className="m-0 flex list-none flex-col gap-0.5 border-t border-[#E5E1DC] p-0 pt-1.5">
+        {RESOURCE_LINKS.map((link) => (
+          <li key={link.tab}>
+            <button
+              type="button"
+              onClick={() => onPick("resources", link.tab)}
+              className={cn(
+                "flex min-h-11 w-full flex-col items-start justify-center rounded-md px-3 py-1.5 text-left transition-colors duration-150 hover:bg-light-teal",
+                FOCUS_RING
+              )}
+            >
+              <span className="text-base font-semibold text-charcoal">{link.label}</span>
+              <span className="text-sm text-charcoal-light">{link.hint}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+type MenuId = "hub" | "resources";
+const MENU_LABELS: Record<MenuId, string> = { hub: "Learn topics", resources: "Resources sections" };
+const MENU_PANEL: Record<MenuId, { id: string; width: string; desktop: string; mobile: string }> = {
+  hub: { id: "learn-menu", width: "w-[23rem]", desktop: "learn-desktop", mobile: "learn-mobile" },
+  resources: { id: "resources-menu", width: "w-[19rem]", desktop: "res-desktop", mobile: "res-mobile" },
+};
+
+function MenuContent({
+  id,
+  idPrefix,
+  onPick,
+}: {
+  id: MenuId;
+  idPrefix: string;
+  onPick: (page: PageId, tab?: string) => void;
+}) {
+  return id === "hub" ? <LearnMenuContent idPrefix={idPrefix} onPick={onPick} /> : <ResourcesMenuContent onPick={onPick} />;
+}
+
+const isMenuId = (id: PageId): id is MenuId => id === "hub" || id === "resources";
+
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const [learnOpen, setLearnOpen] = useState(false);
-  const [mobileLearnOpen, setMobileLearnOpen] = useState(false);
-  const learnRef = useRef<HTMLLIElement>(null);
-  const learnToggleRef = useRef<HTMLButtonElement>(null);
-  // True while the menu is open because a mouse is resting on Learn: the first chevron click then keeps it open
+  // Which desktop dropdown (Learn or Resources) is open, and which phone sub-list.
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  const [mobileOpen, setMobileOpen] = useState<MenuId | null>(null);
+  const menuItemRefs = useRef<Partial<Record<MenuId, HTMLLIElement | null>>>({});
+  const toggleRefs = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
+  // True while a menu is open because a mouse is resting on its item: the first chevron click then keeps it open
   // instead of closing it. Touch and pen never hover-open, so their first tap opens the menu.
   const hoverOpenedRef = useRef(false);
-  // The menu's open state as of this instant: a fast "move onto the arrow and click" fires the click
-  // before React re-renders, so the click handler reads this instead of the render's learnOpen.
-  const learnOpenRef = useRef(false);
+  // The open menu as of this instant: a fast "move onto the arrow and click" fires the click
+  // before React re-renders, so the click handler reads this instead of the render's openMenu.
+  const openMenuRef = useRef<MenuId | null>(null);
   useEffect(() => {
-    learnOpenRef.current = learnOpen;
-  }, [learnOpen]);
+    openMenuRef.current = openMenu;
+  }, [openMenu]);
 
   // Browser Back/Forward (or any hash change) closes every menu; in-app links close them in go().
   useEffect(() => {
     const closeAll = () => {
       setMenuOpen(false);
-      setLearnOpen(false);
-      setMobileLearnOpen(false);
+      setOpenMenu(null);
+      setMobileOpen(null);
     };
     window.addEventListener("popstate", closeAll);
     window.addEventListener("hashchange", closeAll);
@@ -159,17 +223,18 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
     };
   }, []);
 
-  // Learn menu: Escape closes it (focus back on its toggle); a click outside closes it.
+  // Desktop dropdown: Escape closes it (focus back on its toggle); a click outside closes it.
   useEffect(() => {
-    if (!learnOpen) return;
+    if (!openMenu) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setLearnOpen(false);
-        learnToggleRef.current?.focus();
+        setOpenMenu(null);
+        toggleRefs.current[openMenu]?.focus();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (learnRef.current && !learnRef.current.contains(event.target as Node)) setLearnOpen(false);
+      const li = menuItemRefs.current[openMenu];
+      if (li && !li.contains(event.target as Node)) setOpenMenu(null);
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
@@ -177,7 +242,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [learnOpen]);
+  }, [openMenu]);
 
   // Escape closes the phone menu and hands focus back to its button.
   useEffect(() => {
@@ -194,8 +259,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
   const go = (page: PageId, tab?: string) => {
     setMenuOpen(false);
-    setLearnOpen(false);
-    setMobileLearnOpen(false);
+    setOpenMenu(null);
+    setMobileOpen(null);
     onNavigate(page, tab);
   };
 
@@ -220,36 +285,47 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
         <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
           {NAV_ITEMS.map((item) => {
             const active = activePage === item.id;
-            const isLearn = item.id === "hub";
+            const menuId = isMenuId(item.id) ? item.id : null;
+            const isOpen = menuId !== null && openMenu === menuId;
             return (
               <li
                 key={item.id}
-                ref={isLearn ? learnRef : undefined}
-                className={isLearn ? "relative flex items-center" : undefined}
+                ref={
+                  menuId
+                    ? (el) => {
+                        menuItemRefs.current[menuId] = el;
+                      }
+                    : undefined
+                }
+                className={menuId ? "relative flex items-center" : undefined}
                 onPointerEnter={
-                  isLearn
+                  menuId
                     ? (e) => {
                         if (e.pointerType !== "mouse") return;
                         hoverOpenedRef.current = true;
-                        learnOpenRef.current = true;
-                        setLearnOpen(true);
+                        openMenuRef.current = menuId;
+                        setOpenMenu(menuId);
                       }
                     : undefined
                 }
                 onPointerLeave={
-                  isLearn
+                  menuId
                     ? (e) => {
                         if (e.pointerType !== "mouse") return;
                         hoverOpenedRef.current = false;
-                        learnOpenRef.current = false;
-                        setLearnOpen(false);
+                        if (openMenuRef.current === menuId) {
+                          openMenuRef.current = null;
+                          setOpenMenu(null);
+                        }
                       }
                     : undefined
                 }
                 onBlur={
-                  isLearn
+                  menuId
                     ? (e) => {
-                        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setLearnOpen(false);
+                        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                          setOpenMenu((cur) => (cur === menuId ? null : cur));
+                        }
                       }
                     : undefined
                 }
@@ -269,37 +345,42 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 >
                   {item.label}
                 </button>
-                {isLearn && (
+                {menuId && (
                   <>
                     <button
-                      ref={learnToggleRef}
+                      ref={(el) => {
+                        toggleRefs.current[menuId] = el;
+                      }}
                       type="button"
                       onClick={() => {
-                        if (hoverOpenedRef.current && learnOpenRef.current) {
+                        if (hoverOpenedRef.current && openMenuRef.current === menuId) {
                           hoverOpenedRef.current = false; // opened by hover: this click keeps it open
                           return;
                         }
-                        const next = !learnOpenRef.current;
-                        learnOpenRef.current = next;
-                        setLearnOpen(next);
+                        const next = openMenuRef.current === menuId ? null : menuId;
+                        openMenuRef.current = next;
+                        setOpenMenu(next);
                       }}
-                      aria-expanded={learnOpen}
-                      aria-controls="learn-menu"
-                      aria-label="Learn topics"
+                      aria-expanded={isOpen}
+                      aria-controls={MENU_PANEL[menuId].id}
+                      aria-label={MENU_LABELS[menuId]}
                       className={cn(
                         "ml-1 inline-flex min-h-11 min-w-7 items-center justify-center rounded text-charcoal-light transition-colors duration-150 hover:text-raspberry",
                         FOCUS_RING
                       )}
                     >
                       <ChevronDown
-                        className={cn("h-4 w-4 transition-transform duration-200", learnOpen && "rotate-180")}
+                        className={cn("h-4 w-4 transition-transform duration-200", isOpen && "rotate-180")}
                         aria-hidden="true"
                       />
                     </button>
-                    {learnOpen && (
-                      <div id="learn-menu" className="absolute left-1/2 top-full z-50 w-[23rem] -translate-x-1/2 pt-2">
+                    {isOpen && (
+                      <div
+                        id={MENU_PANEL[menuId].id}
+                        className={cn("absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2", MENU_PANEL[menuId].width)}
+                      >
                         <div className="motion-menu rounded-2xl border border-[#E5E1DC] bg-white p-2 shadow-lg">
-                          <LearnMenuContent idPrefix="learn-desktop" onPick={go} />
+                          <MenuContent id={menuId} idPrefix={MENU_PANEL[menuId].desktop} onPick={go} />
                         </div>
                       </div>
                     )}
@@ -332,6 +413,8 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <ul className="flex flex-col list-none m-0 p-0">
             {NAV_ITEMS.map((item) => {
               const active = activePage === item.id;
+              const menuId = isMenuId(item.id) ? item.id : null;
+              const subOpen = menuId !== null && mobileOpen === menuId;
               return (
                 <li key={item.id}>
                   <button
@@ -348,27 +431,27 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   >
                     {item.label}
                   </button>
-                  {item.id === "hub" && (
+                  {menuId && (
                     <>
                       <button
                         type="button"
-                        onClick={() => setMobileLearnOpen((o) => !o)}
-                        aria-expanded={mobileLearnOpen}
-                        aria-controls="mobile-learn-menu"
+                        onClick={() => setMobileOpen((o) => (o === menuId ? null : menuId))}
+                        aria-expanded={subOpen}
+                        aria-controls={`mobile-${MENU_PANEL[menuId].id}`}
                         className={cn(
                           "flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-base font-semibold text-deep-teal transition-colors duration-150 hover:bg-soft-pink",
                           FOCUS_RING
                         )}
                       >
-                        <span>Learn topics</span>
+                        <span>{MENU_LABELS[menuId]}</span>
                         <ChevronDown
-                          className={cn("h-4 w-4 transition-transform duration-200", mobileLearnOpen && "rotate-180")}
+                          className={cn("h-4 w-4 transition-transform duration-200", subOpen && "rotate-180")}
                           aria-hidden="true"
                         />
                       </button>
-                      {mobileLearnOpen && (
-                        <div id="mobile-learn-menu" className="motion-menu pb-2 pl-3">
-                          <LearnMenuContent idPrefix="learn-mobile" onPick={go} />
+                      {subOpen && (
+                        <div id={`mobile-${MENU_PANEL[menuId].id}`} className="motion-menu pb-2 pl-3">
+                          <MenuContent id={menuId} idPrefix={MENU_PANEL[menuId].mobile} onPick={go} />
                         </div>
                       )}
                     </>

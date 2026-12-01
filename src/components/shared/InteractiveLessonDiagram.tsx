@@ -1274,7 +1274,7 @@ function AnatomyCalloutDiagram({ diagram }: { diagram: LessonDiagram; themeColor
       borderClass: "border-rose-300",
       whatItDoes: (
         <span>
-          The soft, velvety inner lining of your uterus. <DictionaryHighlight term="Estrogen">Estrogen</DictionaryHighlight> builds it up each cycle into a plush bed; when pregnancy doesn't occur,{" "}
+          The soft, velvety inner lining of your uterus. <DictionaryHighlight term="Estrogen">Estrogen</DictionaryHighlight> builds it up each cycle into a plush bed; when pregnancy doesn&apos;t occur,{" "}
           <DictionaryHighlight term="Progesterone">progesterone</DictionaryHighlight> drops and it sheds as your period.
         </span>
       ),
@@ -3425,7 +3425,7 @@ function IronFerritinDiagram({ diagram }: { diagram: LessonDiagram; themeColor: 
                 Iron reserves stored in your liver and bone marrow. Powers mitochondrial ATP energy in muscle cells.
               </p>
               <div className="p-2 rounded-lg bg-white border border-coral-light text-[11px] text-charcoal">
-                <strong>Athletic Target:</strong> Athletes need ferritin <strong>&gt;30–50 ng/mL</strong>. Under 30 ng/mL causes "cement legs," shortness of breath, and brain fog (IDNA).
+                <strong>Athletic Target:</strong> Athletes need ferritin <strong>&gt;30–50 ng/mL</strong>. Under 30 ng/mL causes &quot;cement legs,&quot; shortness of breath, and brain fog (IDNA).
               </div>
             </div>
           </div>
@@ -3437,7 +3437,7 @@ function IronFerritinDiagram({ diagram }: { diagram: LessonDiagram; themeColor: 
               <span>The Hidden Trap: Iron Deficiency Without Anemia (IDNA)</span>
             </div>
             <p className="leading-relaxed m-0">
-              When doctors run only a standard CBC test, an athlete with hemoglobin of 12.2 is told "your bloodwork is perfect." Yet their ferritin vault might be nearly empty at 12 ng/mL! Without enough ferritin, muscle mitochondria cannot produce ATP energy, making standard practices feel exhausting.
+              When doctors run only a standard CBC test, an athlete with hemoglobin of 12.2 is told &quot;your bloodwork is perfect.&quot; Yet their ferritin vault might be nearly empty at 12 ng/mL! Without enough ferritin, muscle mitochondria cannot produce ATP energy, making standard practices feel exhausting.
             </p>
           </div>
         </div>
@@ -3529,7 +3529,7 @@ function IronFerritinDiagram({ diagram }: { diagram: LessonDiagram; themeColor: 
               <strong className="text-rose-900 block">Space 2 Hours Away from Iron:</strong>
               <div>• <strong>Calcium:</strong> Milk, cheese, yogurt, calcium supplements</div>
               <div>• <strong>Tannins / Polyphenols:</strong> Coffee, black tea, green tea</div>
-              <div>• <em>Golden Rule:</em> Don't wash down iron-rich meals with milk or latte!</div>
+              <div>• <em>Golden Rule:</em> Don&apos;t wash down iron-rich meals with milk or latte!</div>
             </div>
           </div>
         </div>
@@ -4692,7 +4692,7 @@ function PubertyBrainDiagram({ diagram }: { diagram: LessonDiagram; themeColor: 
           </div>
 
           <div className="p-4 rounded-2xl bg-soft-pink-light/80 border border-coral-light text-charcoal text-xs leading-relaxed space-y-1">
-            <strong>✦ Why the "Mismatch" Is an Evolutionary Strength:</strong>
+            <strong>✦ Why the &quot;Mismatch&quot; Is an Evolutionary Strength:</strong>
             <p className="m-0 text-[11.5px]">
               Why would biology design a brain with an emotional engine that matures before its braking system? Anthropological neuroscience shows that high emotional sensitivity and novelty-seeking pushed human adolescents to form bonds outside their immediate family, master complex cultural skills, and step into independent adulthood. It is not a flaw—it is human biology doing its job!
             </p>
@@ -5344,7 +5344,7 @@ function MaternalWarningSignsDiagram({ diagram, themeColor }: { diagram: LessonD
                       : "In preeclampsia, trophoblast invasion is shallow and defective. The spiral arteries remain narrow, rigid, and muscular. Because blood cannot flow smoothly, the placenta becomes starved for oxygen (ischemic) and releases toxic inflammatory proteins (sFlt-1) that damage every maternal blood vessel, causing high blood pressure, protein in the urine, and liver/brain swelling."}
                   </p>
                   <div className="p-2.5 rounded-xl bg-sand/30 border border-charcoal/10 text-[11px] text-charcoal/80">
-                    <strong>Why this matters for advocacy:</strong> Preeclampsia is not caused by 'stress' or 'eating salt.' It is a biological vascular disorder that requires immediate clinical surveillance!
+                    <strong>Why this matters for advocacy:</strong> Preeclampsia is not caused by &apos;stress&apos; or &apos;eating salt.&apos; It is a biological vascular disorder that requires immediate clinical surveillance!
                   </div>
                 </div>
               </div>
@@ -5366,20 +5366,20 @@ function MaternalWarningSignsDiagram({ diagram, themeColor }: { diagram: LessonD
                   {/* Severed spiral arteries clamped in the middle */}
                   <circle cx="160" cy="100" r="10" fill="#DC2626" stroke="#991B1B" strokeWidth="2" />
                   <text x="135" y="104" fill="#FFFFFF" fontSize="9" fontWeight="bold">Artery</text>
-                  <text x="75" y="185" fill="#831843" fontSize="11" fontWeight="bold">Figure-8 'Living Ligatures' Clamping Vessels</text>
+                  <text x="75" y="185" fill="#831843" fontSize="11" fontWeight="bold">Figure-8 &apos;Living Ligatures&apos; Clamping Vessels</text>
                 </svg>
               </div>
 
               <div className="p-4 rounded-2xl bg-white border border-charcoal/15 shadow-2xs space-y-2 text-xs">
                 <span className="font-bold text-coral uppercase tracking-wider">Postpartum Anatomy</span>
                 <h4 className="text-base font-serif font-bold text-charcoal">
-                  The 'Living Ligatures' of the Uterus
+                  The &apos;Living Ligatures&apos; of the Uterus
                 </h4>
                 <p className="text-charcoal/85 leading-relaxed">
                   When the placenta detaches at birth, over 120 maternal spiral arteries are left severed and open. To prevent catastrophic bleeding, the uterus has unique criss-crossing, figure-8 muscle fibers known as <strong>living ligatures</strong>. When the uterus contracts firmly, these muscle loops squeeze the severed vessels shut like physiological tourniquets.
                 </p>
                 <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 text-[11px] font-medium">
-                  ⚠️ <strong>Uterine Atony (The Danger):</strong> If the uterus fails to contract ('boggy uterus'), the mother can lose up to 500 mL of blood in just a few minutes. Immediate fundal massage, bimanual compression, and IV oxytocin/TXA are lifesaving!
+                  ⚠️ <strong>Uterine Atony (The Danger):</strong> If the uterus fails to contract (&apos;boggy uterus&apos;), the mother can lose up to 500 mL of blood in just a few minutes. Immediate fundal massage, bimanual compression, and IV oxytocin/TXA are lifesaving!
                 </div>
               </div>
             </div>
@@ -5454,7 +5454,7 @@ function MaternalWarningSignsDiagram({ diagram, themeColor }: { diagram: LessonD
                   {activeSymptom.urgentWarning}
                 </p>
                 <div className="text-[11px] text-rose-900 font-bold bg-rose-200/60 rounded-xl p-2 border border-rose-300/80">
-                  ⚠️ Never 'wait and see.' Requires immediate clinical and laboratory evaluation.
+                  ⚠️ Never &apos;wait and see.&apos; Requires immediate clinical and laboratory evaluation.
                 </div>
               </div>
             </div>
@@ -5880,7 +5880,7 @@ function BodyNeutralityGrowthDiagram({ diagram, themeColor }: { diagram: LessonD
             </span>
           </div>
           <h4 className="text-2xl sm:text-3xl font-serif font-bold text-deep-teal mt-1">
-            Understanding Your Body's Changes Without the Comparison Spiral
+            Understanding Your Body&apos;s Changes Without the Comparison Spiral
           </h4>
         </div>
 
@@ -5997,7 +5997,7 @@ function BodyNeutralityGrowthDiagram({ diagram, themeColor }: { diagram: LessonD
       {activeTab === "habits" && (
         <div className="space-y-4 animate-in fade-in duration-150">
           <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-sans m-0">
-            Body neutrality means you don't have to love every single change every day—it means recognizing that your worth as a human is not defined by your reflection.
+            Body neutrality means you don&apos;t have to love every single change every day—it means recognizing that your worth as a human is not defined by your reflection.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

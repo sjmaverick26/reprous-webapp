@@ -629,7 +629,7 @@ export function TannerProgressionChart() {
       borderClass: "border-rose-300",
       whatItDoes: (
         <span>
-          The soft, velvety inner lining of your uterus. <DictionaryHighlight term="Estrogen">Estrogen</DictionaryHighlight> builds it up each month into a cushion; when pregnancy doesn't occur,{" "}
+          The soft, velvety inner lining of your uterus. <DictionaryHighlight term="Estrogen">Estrogen</DictionaryHighlight> builds it up each month into a cushion; when pregnancy doesn&apos;t occur,{" "}
           <DictionaryHighlight term="Progesterone">Progesterone</DictionaryHighlight> drops and it gently sheds as your period flow.
         </span>
       ),
@@ -654,7 +654,7 @@ export function TannerProgressionChart() {
       borderClass: "border-deep-teal",
       whatItDoes: (
         <span>
-          Two almond-sized powerhouses on either side of your uterus. They hold all your eggs and produce your body's vital sex hormones:{" "}
+          Two almond-sized powerhouses on either side of your uterus. They hold all your eggs and produce your body&apos;s vital sex hormones:{" "}
           <DictionaryHighlight term="Estrogen">Estrogen</DictionaryHighlight> and{" "}
           <DictionaryHighlight term="Progesterone">Progesterone</DictionaryHighlight>.
         </span>
@@ -1053,7 +1053,7 @@ export function TannerProgressionChart() {
       {activeTab === "hormones" && (
         <div className="space-y-5 animate-in fade-in duration-150">
           <p className="text-xs sm:text-sm text-charcoal/80 font-sans leading-relaxed m-0">
-            Hormones are your body's natural chemical messengers. Three primary players orchestrate your energy, bone strength, cycle rhythm, and skin:
+            Hormones are your body&apos;s natural chemical messengers. Three primary players orchestrate your energy, bone strength, cycle rhythm, and skin:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
