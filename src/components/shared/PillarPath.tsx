@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { siteLinks } from "@/data/siteLinks";
 import { ArrowRight, BookOpen, Search, ShieldCheck } from "lucide-react";
 import type { PageId } from "@/components/layout/Navbar";
 
@@ -52,7 +53,7 @@ const STOPS: PathStop[] = [
     delay: "2.4s",
     links: [
       { label: "Self-advocacy tools", page: "resources", tab: "toolkit", href: "/#/resources/toolkit" },
-      { label: "Ask a question anonymously", page: "voices", tab: "ask", href: "/#/voices/ask" },
+      { label: siteLinks.questionFormUrl.trim() !== "" ? "Ask a question anonymously" : "Read answered questions", page: "voices", tab: "ask", href: "/#/voices/ask" },
     ],
   },
 ];

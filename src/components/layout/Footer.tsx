@@ -79,7 +79,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <p className="m-0 text-base text-white text-pretty">
-          In an emergency, call 911. In crisis, call or text 988 (Suicide &amp; Crisis Lifeline).
+          In an emergency, call 911. In crisis, call or text 988 (Suicide &amp; Crisis Lifeline). These are US numbers; outside the US, call your local emergency number.
         </p>
 
         <p className="m-0 text-sm text-light-teal text-pretty">

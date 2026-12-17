@@ -17,7 +17,7 @@ const dmSans = DM_Sans({
 });
 
 const SITE_URL = "https://reprous.vercel.app";
-const SITE_TITLE = "ReproUs — Learn & Youth Reproductive Education";
+const SITE_TITLE = "ReproUs — Youth Reproductive Education";
 const SITE_DESCRIPTION =
   "Accessible health education focused on reproductive health, female athlete health, and under-recognized conditions like PCOS and endometriosis.";
 

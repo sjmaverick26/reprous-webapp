@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
+import { siteLinks } from "@/data/siteLinks";
 import {
   Trophy,
   ArrowRight,
@@ -137,7 +138,7 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string; "
 const PRACTICE_LINKS: { label: string; page: PageId; tab: string }[] = [
   { label: "Track your symptoms", page: "resources", tab: "tracker" },
   { label: "Self-advocacy toolkit", page: "resources", tab: "toolkit" },
-  { label: "Ask a question anonymously", page: "voices", tab: "ask" },
+  { label: siteLinks.questionFormUrl.trim() !== "" ? "Ask a question anonymously" : "Read answered questions", page: "voices", tab: "ask" },
 ];
 
 const FOCUS_RING =

@@ -34,22 +34,6 @@ const DEFAULT_REFERENCES: Record<string, ReferenceItem[]> = {
     },
     {
       number: "02",
-      type: "Clinical guideline",
-      title: "Textbook of Adolescent Gynecology & Pubertal Endocrinology",
-      source: "The Global Library of Women's Medicine (GLOWM / FIGO)",
-      url: "https://www.glowm.com",
-      linkText: "Explore GLOWM Guidelines",
-    },
-    {
-      number: "03",
-      type: "Research article",
-      title: "Adolescent Menstrual & Reproductive Health: A Population-Level Review",
-      source: "Journal of Adolescent Health / National Institutes of Health",
-      url: "https://www.jahonline.org",
-      linkText: "View Clinical Study",
-    },
-    {
-      number: "04",
       type: "Patient education resource",
       title: "Reproductive & Endocrine Health for Youth: Fact Sheets & Diagrams",
       source: "MedlinePlus / U.S. National Library of Medicine",

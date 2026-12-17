@@ -267,9 +267,14 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-deep-teal/15" dir="ltr">
       <nav aria-label="Main" className="max-w-6xl mx-auto px-4 md:px-6 min-h-16 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => go("home")}
+        <a
+          href="/#/"
+          onClick={(e) => {
+            // Let new-tab / new-window clicks through; plain clicks stay in the app.
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            go("home");
+          }}
           className={cn("flex items-center gap-2.5 text-left rounded-lg shrink-0 min-h-11", FOCUS_RING)}
           aria-label="ReproUs home"
         >
@@ -279,7 +284,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             <span className="w-2 h-2 rounded-full bg-coral mx-1 inline-block" aria-hidden="true" />
             <span className="text-raspberry">Us</span>
           </span>
-        </button>
+        </a>
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">

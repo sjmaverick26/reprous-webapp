@@ -14,8 +14,9 @@ import { PrivacyView } from "@/components/pages/PrivacyView";
 import { useReveal } from "@/components/shared/useReveal";
 import { scrollMotion } from "@/lib/utils";
 import { HUB_CATEGORIES } from "@/data/hubData";
+import { PillarPath } from "@/components/shared/PillarPath";
 
-type Route = { page: PageId; tab?: string };
+type Route = { page: PageId; tab?: string; notFound?: boolean };
 type ResourcesCategory = React.ComponentProps<typeof ResourcesView>["initialCategory"];
 
 const RESOURCE_TABS = ["tracker", "toolkit", "help", "library", "petitions", "all"];
@@ -78,7 +79,8 @@ function routeToHash(route: Route): string {
 function hashToRoute(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const page = SLUG_TO_PAGE[(parts[0] || "").toLowerCase()];
-  if (!page) return { page: "home" };
+  // An unknown slug (e.g. #/zz-not-a-page) gets a "page not found" view, not a silent home page.
+  if (!page) return parts.length ? { page: "home", notFound: true } : { page: "home" };
   const rawTab = (parts[1] || "").toLowerCase();
   const tab = /^[a-z0-9-]+$/.test(rawTab) ? rawTab : undefined;
   return normalizeRoute(page, tab);
@@ -91,11 +93,12 @@ export default function App() {
   const [resourceCategory, setResourceCategory] = useState<string>("all");
   const [voicesTab, setVoicesTab] = useState<"stories" | "qa" | "toolkit">("stories");
   const [qaAutoOpen, setQaAutoOpen] = useState(false);
+  const [notFound, setNotFound] = useState(false);
 
   // One browser-tab title per view, so tabs, history and bookmarks say where you are.
   useEffect(() => {
     const SITE = "ReproUs";
-    const HOME_TITLE = "ReproUs — Learn & Youth Reproductive Education";
+    const HOME_TITLE = "ReproUs — Youth Reproductive Education";
     const PAGE_TITLES: Partial<Record<PageId, string>> = {
       story: "About",
       hub: "Learn",
@@ -110,15 +113,17 @@ export default function App() {
     if (activePage === "hub" && hubCategory) {
       name = HUB_SUBVIEWS[hubCategory] ?? HUB_CATEGORIES[hubCategory]?.title ?? name;
     }
+    if (notFound) name = "Page not found";
     document.title = name ? `${name} · ${SITE}` : HOME_TITLE;
-  }, [activePage, hubCategory]);
+  }, [activePage, hubCategory, notFound]);
   const mainRef = useRef<HTMLElement>(null);
   // True after the first in-app navigation: only then do views fade in.
   const [hasNavigated, setHasNavigated] = useState(false);
-  const viewKey = activePage;
+  const viewKey = notFound ? "not-found" : activePage;
   useReveal([activePage, hubCategory, resourceCategory, voicesTab]);
 
-  const applyRoute = useCallback(({ page, tab }: Route) => {
+  const applyRoute = useCallback(({ page, tab, notFound: missing }: Route) => {
+    setNotFound(!!missing);
     setActivePage(page);
     setHubCategory(page === "hub" ? tab || null : null);
 
@@ -210,7 +215,25 @@ export default function App() {
       <main id="main" ref={mainRef} tabIndex={-1} className="flex-1 w-full outline-none">
         {/* Soft fade between views; skipped on first load so the first paint is immediate */}
         <div key={viewKey} className={hasNavigated ? "motion-view" : undefined}>
-        {activePage === "home" && <HomeView onNavigate={handleNavigate} />}
+        {notFound && (
+          <div className="bg-warm-cream text-charcoal">
+            <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-16 md:px-6 md:py-24">
+              <h1 className="mb-12 max-w-3xl font-serif text-h1 font-normal text-balance text-deep-teal md:mb-16">
+                This page doesn&apos;t exist
+              </h1>
+              <PillarPath compact tone="light" className="max-w-xl lg:max-w-none" />
+              <div className="mt-12 md:mt-16">
+                <a
+                  href="#/"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-[1.5px] border-deep-teal bg-transparent px-7 py-3 font-sans text-base font-semibold text-deep-teal transition-colors duration-150 hover:bg-light-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-teal focus-visible:ring-offset-2 focus-visible:ring-offset-warm-cream"
+                >
+                  Home
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+        {!notFound && activePage === "home" && <HomeView onNavigate={handleNavigate} />}
         {activePage === "story" && <StoryView onNavigate={handleNavigate} />}
         {activePage === "hub" && <HubView initialCategory={hubCategory} onNavigate={handleNavigate} />}
         {activePage === "workshops" && <WorkshopsView />}

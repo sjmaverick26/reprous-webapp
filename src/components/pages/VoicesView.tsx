@@ -200,7 +200,7 @@ export function VoicesView({
         </h1>
         <CoreThreeRule className="mt-5" />
         <p className="mt-5 max-w-2xl text-body text-charcoal text-pretty">
-          Real stories from peers navigating bodily changes, and confidential clinical answers to questions you might feel nervous asking.
+          Real stories from peers navigating bodily changes, and plain, general answers to questions you might feel nervous asking. Not medical advice.
         </p>
         </div>
       </header>
@@ -364,6 +364,7 @@ export function VoicesView({
             ))}
           </div>
 
+          {siteLinks.questionFormUrl.trim() !== "" && (
           <div data-reveal="" className="mt-12">
             <SubmitBlock
               heading="Ask an Anonymous Question"
@@ -371,6 +372,7 @@ export function VoicesView({
               url={siteLinks.questionFormUrl}
             />
           </div>
+          )}
 
           <div className="mt-12">
             <EducationalReferences customTitle="Q&A Evidence Base & Medical Sources" />
